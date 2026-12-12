@@ -1,0 +1,60 @@
+name: Build unsigned IPA (SideStore)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Upstream builds on a self-hosted Mac (runs-on: J316sAP) which a fork cannot use.
+    runs-on: macos-15
+    timeout-minutes: 150
+
+    steps:
+      - name: Checkout + submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+          cmake --version
+          sw_vers
+
+      - name: Install build dependencies
+        run: |
+          brew install ldid coreutils wget
+          if ! /usr/libexec/java_home -v 1.8 >/dev/null 2>&1; then
+            brew install --cask temurin@8
+          fi
+          /usr/libexec/java_home -V || true
+          /usr/libexec/java_home -v 1.8
+
+      - name: Build IPA
+        run: |
+          export PATH="$(brew --prefix coreutils)/libexec/gnubin:$(brew --prefix)/bin:$PATH"
+          BOOTJDK="$(/usr/libexec/java_home -v 1.8)/bin"
+          # SLIMMED=0  -> full IPA, JRE 8/17/21/25 inside (required for 1.21.4 / Java 21)
+          # no TEAMID  -> unsigned IPA, signed with entitlements.sideload.xml (get-task-allow=true)
+          make -j"$(sysctl -n hw.ncpu)" package dsym PLATFORM=2 SLIMMED=0 BOOTJDK="$BOOTJDK"
+
+      - name: Show result
+        run: ls -lh artifacts/
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: amethyst-ipa
+          path: |
+            artifacts/*.ipa
+            artifacts/*.dSYM
+          retention-days: 7
+          if-no-files-found: error
