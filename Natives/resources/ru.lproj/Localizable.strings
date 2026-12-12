@@ -131,6 +131,8 @@
 "preference.title.confirm.delete_game_directory" = "Профиль %@ будет навсегда удалён без возможности восстановления.";
 "preference.multidir.add_directory" = "Добавить расположение";
 
+"preference.title.local.allow_download" = "Разрешить локальным аккаунтам скачивать игру";
+"preference.detail.local.allow_download" = "Если включено, оффлайн (локальный) аккаунт может скачивать Minecraft, а не только запускать установленные версии. Выключите, чтобы вернуть поведение апстрима: скачивание требует аккаунт Microsoft или Demo.";
 "preference.title.check_sha" = "Проверка файлов после загрузки";
 "preference.detail.check_sha" = "Заставить лаунчер по возможности проверять хэш файла при его загрузке. Предотвращает повреждение скачанных файлов.";
 "preference.title.cosmetica" = "Плащи Cosmetica";

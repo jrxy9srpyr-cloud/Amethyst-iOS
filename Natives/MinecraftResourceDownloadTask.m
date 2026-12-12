@@ -314,8 +314,14 @@
 
 // Check if the account has permission to download
 - (BOOL)checkAccessWithDialog:(BOOL)show {
-    // for now
-    BOOL accessible = [BaseAuthenticator.current.authData[@"username"] hasPrefix:@"Demo."] || BaseAuthenticator.current.authData[@"xboxGamertag"] != nil;
+    // Upstream only lets Demo and Microsoft accounts install the game. Local
+    // accounts are allowed here too: this fork is built for local use, and every
+    // file it pulls (version json, libraries, assets) is served by the public
+    // Mojang endpoints anyway. Without this a local account can log in and launch
+    // an installed version, but never obtain one.
+    BOOL accessible = getPrefBool(@"local.allow_download")
+        || [BaseAuthenticator.current.authData[@"username"] hasPrefix:@"Demo."]
+        || BaseAuthenticator.current.authData[@"xboxGamertag"] != nil;
     if (!accessible) {
         [self.progress cancel];
         if (show) {

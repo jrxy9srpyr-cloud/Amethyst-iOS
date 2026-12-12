@@ -147,6 +147,8 @@
 "preference.title.confirm.delete_game_directory" = "The instance %@ will be deleted forever and cannot be restored.";
 "preference.multidir.add_directory" = "add game directory";
 
+"preference.title.local.allow_download" = "Allow local accounts to download";
+"preference.detail.local.allow_download" = "When enabled, an offline (local) account can download Minecraft instead of only launching installed versions. Disable it to restore upstream behaviour: downloads require a Microsoft or Demo account.";
 "preference.title.check_sha" = "Check files after downloading";
 "preference.detail.check_sha" = "This option forces launcher to check the file hash if it's available. Prevents broken downloads.";
 "preference.title.cosmetica" = "Cosmetica Capes";

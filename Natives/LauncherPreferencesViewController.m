@@ -56,6 +56,12 @@
         @[
             // General settings
             @{@"icon": @"cube"},
+            @{@"key": @"local.allow_download",
+              @"hasDetail": @YES,
+              @"icon": @"arrow.down.circle",
+              @"type": self.typeSwitch,
+              @"enableCondition": whenNotInGame
+            },
             @{@"key": @"check_sha",
               @"hasDetail": @YES,
               @"icon": @"lock.shield",
