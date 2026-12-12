@@ -10,7 +10,9 @@ concurrency:
 jobs:
   build:
     # Upstream builds on a self-hosted Mac (runs-on: J316sAP) which a fork cannot use.
-    runs-on: macos-15
+    # Standard labels (macos-13..26) never get a runner for this account, but the
+    # Xcode-image label does (verified with a probe run, macOS 27.0.1 / Xcode 27).
+    runs-on: xcode-27
     timeout-minutes: 150
 
     steps:
