@@ -2,8 +2,6 @@ name: Build unsigned IPA (SideStore)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 concurrency:
   group: ipa-${{ github.ref }}
